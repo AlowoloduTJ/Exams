@@ -1,0 +1,14 @@
+backend-java/
+python-services/
+cpp-modules/
+database/
+docker-compose.yml
+docker-compose.prod.yml
+Dockerfile*
+*.md
+!README.md
+scripts/
+.env
+*.log
+target/
+node_modules/

@@ -1,6 +1,6 @@
 // API Service - Centralized API calls
-
-const API_BASE_URL = 'http://localhost:8080/api';
+// API_BASE_URL is loaded from config.js
+const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8080/api';
 
 class ApiService {
     constructor(baseURL = API_BASE_URL) {

@@ -1,5 +1,6 @@
 // Main application JavaScript
-const API_BASE_URL = 'http://localhost:8080/api';
+// API_BASE_URL is loaded from config.js
+const API_BASE_URL = window.API_BASE_URL || 'http://localhost:8080/api';
 
 // Utility functions
 function showError(message) {
