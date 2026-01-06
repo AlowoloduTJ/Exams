@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Essay - CEMS</title>
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Upload Essay Answer Sheet</h1>
+        </header>
+        <main>
+            <form id="essayUploadForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label for="examSelect">Select Exam</label>
+                    <select id="examSelect" name="examId" required>
+                        <option value="">Select Exam</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="essayFile">Upload Essay (PDF or Image)</label>
+                    <input type="file" id="essayFile" name="file" accept=".pdf,.jpg,.jpeg,.png" required>
+                    <small>Supported formats: PDF, JPG, JPEG, PNG</small>
+                </div>
+                <div id="errorMessage" class="error" style="display: none;"></div>
+                <div id="successMessage" class="success" style="display: none;"></div>
+                <button type="submit" class="btn btn-primary">Upload Essay</button>
+            </form>
+        </main>
+    </div>
+    <script src="../../js/app.js"></script>
+</body>
+</html>

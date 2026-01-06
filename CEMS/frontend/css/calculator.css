@@ -1,0 +1,72 @@
+/* Scientific Calculator Styles */
+
+.calculator-container {
+    width: 100%;
+    max-width: 400px;
+    background: #f5f5f5;
+    border-radius: 10px;
+    padding: 1rem;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.calculator-display {
+    width: 100%;
+    height: 60px;
+    background: white;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    text-align: right;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Courier New', monospace;
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.5rem;
+}
+
+.calc-btn {
+    padding: 1rem;
+    font-size: 1.2rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.calc-btn:hover {
+    background: #f0f0f0;
+}
+
+.calc-btn:active {
+    transform: scale(0.95);
+}
+
+.calc-btn.operator {
+    background: #667eea;
+    color: white;
+}
+
+.calc-btn.operator:hover {
+    background: #5568d3;
+}
+
+.calc-btn.equals {
+    background: #27ae60;
+    color: white;
+    grid-column: span 2;
+}
+
+.calc-btn.clear {
+    background: #e74c3c;
+    color: white;
+}
+
+.calc-btn.function {
+    background: #95a5a6;
+    color: white;
+}

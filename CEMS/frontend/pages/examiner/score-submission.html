@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score Submission - CEMS</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <h2>CEMS Examiner</h2>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="essay-grading.html">Essay Grading</a>
+                <a href="score-submission.html" class="active">Score Submission</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </nav>
+        </div>
+        <div class="main-content">
+            <h1>Score Submission</h1>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Essay ID</th>
+                            <th>Student</th>
+                            <th>Exam</th>
+                            <th>Total Score</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scoresTableBody">
+                        <!-- Scores will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="../../js/app.js"></script>
+</body>
+</html>

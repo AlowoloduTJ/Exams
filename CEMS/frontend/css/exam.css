@@ -1,0 +1,93 @@
+.exam-container {
+    min-height: 100vh;
+    background: #f4f4f4;
+}
+
+.exam-header {
+    background: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.exam-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.timer {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #e74c3c;
+    padding: 0.5rem 1rem;
+    background: #ffe6e6;
+    border-radius: 5px;
+}
+
+.exam-content {
+    display: flex;
+    padding: 2rem;
+    gap: 2rem;
+}
+
+.questions-panel {
+    flex: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.question-item {
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.question-item h3 {
+    color: #667eea;
+    margin-bottom: 1rem;
+}
+
+.options {
+    list-style: none;
+    padding: 0;
+}
+
+.options li {
+    padding: 0.75rem;
+    margin: 0.5rem 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.options li:hover {
+    background: #f4f4f4;
+}
+
+.options li.selected {
+    background: #667eea;
+    color: white;
+}
+
+.calculator-panel {
+    width: 400px;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    padding: 1rem;
+}
+
+.btn-calculator {
+    background: #27ae60;
+}
+
+.btn-submit {
+    background: #e74c3c;
+}

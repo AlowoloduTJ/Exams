@@ -1,0 +1,147 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:14
+    container_name: cems_postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cems_db}
+      POSTGRES_USER: ${POSTGRES_USER:-cems_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cems_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/seed_data.sql:/docker-entrypoint-initdb.d/02-seed_data.sql
+      - ./database/sample_questions.sql:/docker-entrypoint-initdb.d/03-sample_questions.sql
+    networks:
+      - cems_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cems_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend-java
+      dockerfile: Dockerfile
+    container_name: cems_backend
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-cems_db}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-cems_user}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-cems_password}
+      JWT_SECRET: ${JWT_SECRET:-change-this-in-production-minimum-256-bits}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-change-this-in-production-32-bytes}
+      PYTHON_FACE_URL: http://python_face:5000
+      PYTHON_AUDIO_URL: http://python_audio:5001
+      PYTHON_PROCTORING_URL: http://python_proctoring:5002
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-default}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      python_face:
+        condition: service_started
+      python_audio:
+        condition: service_started
+      python_proctoring:
+        condition: service_started
+    volumes:
+      - ./uploads:/app/uploads
+      - ./logs:/app/logs
+    networks:
+      - cems_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  python_face:
+    build:
+      context: ./python-services
+      dockerfile: face_recognition/Dockerfile
+    container_name: cems_python_face
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./python-services/face_recognition/models:/app/models
+    networks:
+      - cems_network
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: production
+      FLASK_APP: face_service.py
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  python_audio:
+    build:
+      context: ./python-services
+      dockerfile: audio_analysis/Dockerfile
+    container_name: cems_python_audio
+    ports:
+      - "5001:5001"
+    networks:
+      - cems_network
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: production
+      FLASK_APP: audio_service.py
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5001/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  python_proctoring:
+    build:
+      context: ./python-services
+      dockerfile: proctoring/Dockerfile
+    container_name: cems_python_proctoring
+    ports:
+      - "5002:5002"
+    networks:
+      - cems_network
+    restart: unless-stopped
+    environment:
+      FLASK_ENV: production
+      FLASK_APP: proctoring_service.py
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5002/health"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    container_name: cems_frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    networks:
+      - cems_network
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+    driver: local
+
+networks:
+  cems_network:
+    driver: bridge

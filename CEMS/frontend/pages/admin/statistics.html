@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Statistics - CEMS Admin</title>
+    <link rel="stylesheet" href="../../css/style.css">
+    <link rel="stylesheet" href="../../css/admin.css">
+</head>
+<body>
+    <div class="dashboard">
+        <div class="sidebar">
+            <h2>CEMS Admin</h2>
+            <nav>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="questions.html">Questions</a>
+                <a href="upload-questions.html">Upload Questions</a>
+                <a href="students.html">Students</a>
+                <a href="exams.html">Exams</a>
+                <a href="examiners.html">Examiners</a>
+                <a href="results.html">Results</a>
+                <a href="setup.html">Setup</a>
+                <a href="statistics.html" class="active">Statistics</a>
+                <a href="#" onclick="logout()">Logout</a>
+            </nav>
+        </div>
+        <div class="main-content">
+            <h1>Statistics</h1>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Questions</h3>
+                    <div class="value" id="totalQuestions">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Students</h3>
+                    <div class="value" id="totalStudents">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Active Exams</h3>
+                    <div class="value" id="activeExams">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Completed Exams</h3>
+                    <div class="value" id="completedExams">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Pending Essays</h3>
+                    <div class="value" id="pendingEssays">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Graded Essays</h3>
+                    <div class="value" id="gradedEssays">0</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="../../js/app.js"></script>
+    <script src="../../js/admin.js"></script>
+</body>
+</html>

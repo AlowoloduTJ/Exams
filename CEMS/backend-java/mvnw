@@ -1,0 +1,3 @@
+#!/bin/sh
+# Maven Wrapper script (simplified - use actual Maven wrapper)
+# For Docker, we use Maven image directly
